@@ -14,7 +14,7 @@ This project explores October 2019 e-commerce events and groups customers by the
 
 The notebook reads `2019-Oct.csv` from this folder. It is from Kaggle's [eCommerce behavior data from multi category store](https://www.kaggle.com/datasets/mkechinov/ecommerce-behavior-data-from-multi-category-store) dataset.
 
-The notebook loads the full CSV and then samples 50,000 rows, so it still needs enough memory to read the full file. A smaller `sample_ecommerce.csv` is also included, but the notebook currently uses `2019-Oct.csv`.
+The notebook loads the full CSV and then samples 50,000 rows, so it still needs enough memory to read the full file.
 
 ## Setup and run
 
