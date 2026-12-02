@@ -1,17 +1,31 @@
-# Customer Segmentation (RFM + K-Means)
+# E-commerce Customer Segmentation
 
-Customer segmentation on an October 2019 e-commerce event dataset, using RFM analysis, K-Means clustering and cohort retention.
+This project explores October 2019 e-commerce events and groups customers by their activity and purchasing behavior. The analysis is in [notebook.ipynb](./notebook.ipynb).
 
-## Dataset
-Download "2019-Oct.csv" from Kaggle: "eCommerce behavior data from multi category store".
-Put it in the same folder as notebook.ipynb.
+## Analysis
 
-## Run
-pip install pandas numpy matplotlib seaborn scikit-learn jupyter
+- Cleans event data, including missing brand/category values and zero-price rows.
+- Explores event types and builds user-level behavioral and purchasing features.
+- Scales features and applies K-Means clustering with four clusters, then assigns descriptive segment labels.
+- Calculates Recency, Frequency, and Monetary (RFM) scores.
+- Builds a weekly purchase-cohort retention table.
+
+## Data
+
+The notebook reads `2019-Oct.csv` from this folder. It is from Kaggle's [eCommerce behavior data from multi category store](https://www.kaggle.com/datasets/mkechinov/ecommerce-behavior-data-from-multi-category-store) dataset.
+
+The notebook loads the full CSV and then samples 50,000 rows, so it still needs enough memory to read the full file. A smaller `sample_ecommerce.csv` is also included, but the notebook currently uses `2019-Oct.csv`.
+
+## Setup and run
+
+In PowerShell, from the project folder:
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install pandas numpy matplotlib seaborn scikit-learn jupyter
 jupyter notebook notebook.ipynb
+```
 
-## What it does
-1. Cleans the data (missing brand and category, zero prices)
-2. Builds user-level features
-3. Clusters users with K-Means and names the segments
-4. Computes RFM scores and a weekly cohort retention table
+In VS Code, open `notebook.ipynb`, select the `.venv` Python kernel, and choose **Run All**.
